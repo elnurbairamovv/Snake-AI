@@ -42,9 +42,9 @@ def make_prediction(model: NeuralNetwork, snake: Snake) -> int:
 
     return int(pred)
 
-
+# up to 2 mil fitness with this on step 4000+
 def fitness_function(snake: Snake) -> float:
-    return (pow(1.005, snake.steps) + len(snake.explored_squares) * 50 + (len(snake.snake) - 1) * 1000 - snake.looping * 500)
+    return (min(150_000, pow(1.0027, snake.steps)) + len(snake.explored_squares) * 50 + (len(snake.snake) - 1) * 1000 - snake.looping * 500)
 
 
 def main(pop_n: int, gen_n: int, mutation_prob: float) -> None:
@@ -83,7 +83,7 @@ def main(pop_n: int, gen_n: int, mutation_prob: float) -> None:
 
             # 2. display the snake with highest fitness for the current generation (done needs one bug fix)
             # TODO: fix the window not responding bug and afterwards investigate fitness values of snakes (done)
-            evaluate_best(snake=curr_best_snake, sleep_dur=0.0001)
+            evaluate_best(snake=curr_best_snake, sleep_dur=0.00005)
 
             # 3. finish the crossover function (done)
             population = crossover(population, selected_pop, pop_n, mutation_prob, curr_gen)
@@ -238,4 +238,4 @@ def check_looping(population: list[tuple[Snake, NeuralNetwork]]) -> list[tuple[S
 
 # checks if the module is being accessed from train.py. doing this because I dont want train.py to mess up evaluate.py
 if __name__ == "__main__":
-    main(pop_n=500, gen_n=300, mutation_prob=0.05)
+    main(pop_n=500, gen_n=70, mutation_prob=0.05)
