@@ -79,9 +79,10 @@ def main(pop_n: int, gen_n: int, mutation_prob: float) -> None:
             curr_best_snake = selected_pop[0]
             print(f"\ncurrent best snake steps: {curr_best_snake[0].steps}")
 
-            every_best_snake.append(curr_best_snake)
+            # tuple(deepcopy(Snake), deepcopy(NeuralNetwork))
+            every_best_snake.append((deepcopy(curr_best_snake[0]), deepcopy(curr_best_snake[1])))
 
-            # 2. display the snake with highest fitness for the current generation (done needs one bug fix)
+            # 2. display the snake with highest fitness for the current generation (done)
             # TODO: fix the window not responding bug and afterwards investigate fitness values of snakes (done)
             evaluate_best(snake=curr_best_snake, sleep_dur=0.00005)
 
@@ -110,8 +111,8 @@ def display_stats(fitnesses: list[int], curr_gen: int) -> None:
     print(f"Current Generation: {curr_gen}")
     print(f"Population Size: {len(fitnesses)}")
     print(f"Average Fitness: {(sum(fitnesses) / len(fitnesses)): 0.2f}")
-    print(f"Best Fitness: {max(fitnesses)}")
-    print(f"Worst Fitness: {min(fitnesses)}")
+    print(f"Best Fitness: {max(fitnesses):0.2f}")
+    print(f"Worst Fitness: {min(fitnesses):0.2f}")
     print("=" * 35 + "\n")
 
 
@@ -238,4 +239,4 @@ def check_looping(population: list[tuple[Snake, NeuralNetwork]]) -> list[tuple[S
 
 # checks if the module is being accessed from train.py. doing this because I dont want train.py to mess up evaluate.py
 if __name__ == "__main__":
-    main(pop_n=500, gen_n=70, mutation_prob=0.05)
+    main(pop_n=500, gen_n=40, mutation_prob=0.05)
