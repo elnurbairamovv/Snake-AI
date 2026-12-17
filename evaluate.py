@@ -33,6 +33,7 @@ def display_stats(snake, elapsed, curr_fitness):
     print("\n" + "=" * 16 + " Stats " + "=" * 16)
     print(f"Snake has been alive for {elapsed:0.2f} seconds")
     print(f"Snake has taken a total of {snake.steps} steps")
+    print(f"Snake currently has a size of  {len(snake.snake)}")
     print(f"Snake current fitness score is {curr_fitness:0.2f}")
     print("=" * 39 + "\n")
 
